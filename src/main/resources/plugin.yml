@@ -1,0 +1,21 @@
+name: SkalkaEvent
+version: '1.0.0'
+main: pl.skypvp.skalka.SkalkaPlugin
+api-version: '1.21'
+description: Swiateczna eventowka - skalki do bicia
+commands:
+  skalka:
+    description: Zarzadzanie skalka
+    usage: /skalka help
+    permission: skalka.admin
+  eventswieta:
+    description: Wymiana odlamkow na klucze
+    usage: /eventswieta
+    permission: skalka.exchange
+permissions:
+  skalka.exchange:
+    description: Dostep do wymiany odlamkow
+    default: true
+  skalka.admin:
+    description: Dostep do komend skalki
+    default: op

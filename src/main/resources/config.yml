@@ -1,0 +1,109 @@
+# ==========================================================
+#                 SKAŁKA ŚWIĄTECZNA - CONFIG.YML
+# Kolory: &c, &l itd. oraz hex w formacie &#rrggbb
+# Po zmianach wpisz /skalka reload
+# (zmiana "hp" działa od następnego odrodzenia skałki)
+# ==========================================================
+
+# Ile HP ma skałka
+hp: 1000
+
+# Po ilu sekundach od zniszczenia skałka odradza się w losowym miejscu
+respawn-seconds: 60
+
+# Po ilu sekundach od startu serwera pojawia się pierwsza skałka
+startup-delay-seconds: 10
+
+# Mnożnik obrażeń zadawanych skałce (1.0 = tyle ile wynosi cios)
+damage-multiplier: 1.0
+
+# Maksymalne obrażenia z jednego ciosu (0 = bez limitu)
+max-damage-per-hit: 0
+
+# Czy strzały i inne pociski też ranią skałkę
+allow-projectiles: true
+
+# Komu wypadają dropy po zniszczeniu:
+#   GROUND = na ziemię pod skałką, KILLER = do ekwipunku gracza, który zniszczył,
+#   LEADER = do ekwipunku lidera (kto zadał najwięcej)
+drop-target: GROUND
+
+# Tekst lidera, gdy nikt jeszcze nie zadał obrażeń
+leader-none: "brak"
+
+# Hologram nad skałką
+hologram:
+  enabled: true
+  y-offset: 2.8
+  # Placeholdery: %hp% %max% %percent% %bar%
+  lines:
+    - "&c&l❄ SKAŁKA ❄"
+    - "&f%hp%&7/&f%max% &c❤"
+    - "%bar%"
+
+# Bossbar widoczny dla WSZYSTKICH graczy
+bossbar:
+  enabled: true
+  # PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20 (kratki)
+  overlay: NOTCHED_10
+  # Kolory: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+  alive-color: RED
+  respawn-color: YELLOW
+  # Placeholdery gdy skałka żyje:
+  #   %x% %y% %z% %world% %hp% %max% %percent% %leader% %leader_damage%
+  alive-title: "&c&lSKAŁKA &8| &fKordy: &a%x% %y% %z% &8| &fHP: &c%hp%&7/&c%max% &8| &fLider: &e%leader%"
+  # Placeholdery podczas odliczania: %time% (m:ss) %seconds% %leader%
+  respawn-title: "&c&lSKAŁKA &8| &fOdrodzenie za: &e%time% &8| &fOstatni lider: &e%leader%"
+
+messages:
+  # Jedyna wiadomość dla graczy: po zniszczeniu skałki
+  # Placeholdery: %player% %leader% %leader_damage%
+  destroyed: "&8[&c&lSKAŁKA&8] &7Gracz &e%player% &7zniszczył skałkę! &8| &7Lider: &e%leader% &8(&f%leader_damage% dmg&8)"
+
+  # Wiadomości dla admina
+  no-permission: "&8[&c!&8] &cBrak uprawnień."
+  only-player: "&8[&c!&8] &7Ta komenda jest tylko dla graczy."
+  reloaded: "&8[&a✔&8] &7Konfiguracja przeładowana."
+  loc-added: "&8[&a✔&8] &7Dodano lokalizację &f#%id% &8(&7%world% %x% %y% %z%&8)&7."
+  loc-removed: "&8[&a✔&8] &7Usunięto lokalizację &f#%id%&7."
+  loc-invalid: "&8[&c!&8] &7Nie ma lokalizacji o takim numerze."
+  loc-list-header: "&8[&c&lSKAŁKA&8] &7Lokalizacje:"
+  loc-list-entry: "&8 - &f#%id% &7%world% %x% %y% %z%"
+  loc-list-empty: "&8[&c!&8] &7Brak lokalizacji. Wejdź na filar i wpisz &e/skalka addloc&7."
+  spawned: "&8[&a✔&8] &7Skałka została postawiona."
+  spawn-failed: "&8[&c!&8] &7Nie udało się postawić skałki (brak lokalizacji lub świat nie jest załadowany)."
+  killed: "&8[&a✔&8] &7Skałka usunięta, rozpoczęto odliczanie do odrodzenia."
+  no-active: "&8[&c!&8] &7Skałka nie jest teraz aktywna."
+  usage: "&8[&c&lSKAŁKA&8] &7Komendy: &e/skalka reload&7, &eaddloc&7, &eremoveloc <nr>&7, &elistloc&7, &etp <nr>&7, &espawn [nr]&7, &ekill&7, &edrops"
+
+  # --- wymiana odłamków ---
+  # Placeholdery: %slot% %cost% %have% %shard% %reward% %max%
+  exchange-usage: "&8[&c&lSKAŁKA&8] &7Wymiana: &e/skalka wymiana odlamek &8(&7domyślny odłamek z ręki&8)&7, &e/skalka wymiana dodaj <ilość> [slot] &8(&7klucz w ręce, opcjonalnie odłamek w drugiej ręce&8)&7, &e/skalka wymiana usun <slot>&7, &e/skalka wymiana lista"
+  exchange-no-hand: "&8[&c!&8] &7Weź przedmiot do ręki."
+  exchange-no-shard: "&8[&c!&8] &7Brak odłamka: weź go do drugiej ręki albo ustaw domyślny: &e/skalka wymiana odlamek&7."
+  shard-set: "&8[&a✔&8] &7Domyślny odłamek ustawiony: &f%shard%&7."
+  exchange-added: "&8[&a✔&8] &7Slot &f#%slot%&7: &f%reward% &7za &e%cost%x &f%shard%&7."
+  exchange-removed: "&8[&a✔&8] &7Usunięto wymianę ze slotu &f#%slot%&7."
+  exchange-invalid-slot: "&8[&c!&8] &7Zły slot (dozwolone 1-%max%, w &e/skalka wymiana usun &7musi być zajęty)."
+  exchange-full: "&8[&c!&8] &7GUI wymiany jest pełne, zwiększ &eexchange.rows &7w configu."
+  exchange-list-header: "&8[&c&lSKAŁKA&8] &7Wymiany:"
+  exchange-list-entry: "&8 - &f#%slot% &f%reward% &7za &e%cost%x &f%shard%"
+  exchange-list-empty: "&8[&c!&8] &7Brak wymian. Użyj &e/skalka wymiana dodaj&7."
+  exchange-empty: "&8[&c!&8] &7Wymiana jest teraz niedostępna."
+  exchange-success: "&8[&a✔&8] &7Wymieniono &e%cost%x &f%shard% &7na &f%reward%&7."
+  exchange-not-enough: "&8[&c!&8] &7Potrzebujesz &e%cost%x &f%shard%&7, a masz &e%have%&7."
+
+# GUI wymiany odłamków (komenda gracza: /eventswieta)
+exchange:
+  title: "&c&lWymiana odłamków"
+  # Liczba rzędów GUI (1-6). Sloty numerujesz od 1: lewy górny róg = 1, koniec pierwszego rzędu = 9
+  rows: 3
+  # Przedmiot wypełniający puste sloty (puste = brak wypełnienia)
+  filler-material: "BLACK_STAINED_GLASS_PANE"
+  # Dopisywane do opisu nagrody. Placeholdery: %cost% %have% %shard%
+  lore:
+    - ""
+    - "&7Koszt: &e%cost%x &f%shard%"
+    - "&7Posiadasz: &e%have%"
+    - ""
+    - "&aKliknij, aby wymienić"
